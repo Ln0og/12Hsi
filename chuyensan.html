@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chuyên đề - CLB Hóa học 12HSi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="thongbaonoi" role="status" aria-live="polite">
+    <span class="bieutuongthongbao" aria-hidden="true">12HSi</span>
+    <div>
+      <strong class="tieudethongbao">CLB Hóa Học 12HSi</strong>
+      <p class="noidungthongbao">Đang xem Góc Chuyên Đề, Tủ Sách, Lịch Sinh Hoạt &amp; Giải Đáp.</p>
+    </div>
+  </div>
+
+  <header class="thanhdautrang">
+    <div class="khunggioihan noidungdautrang">
+      <a class="cumnhanhieu" href="index.html">
+        <div class="khungbieutrung">
+          <img src="images/logo-truong.jpg" alt="Logo Trường THPT Chuyên Nguyễn Bỉnh Khiêm Vĩnh Long" class="anhbieutrung">
+        </div>
+        <div>
+          <p class="tentruong">THPT Chuyên Nguyễn Bỉnh Khiêm · Vĩnh Long</p>
+          <p class="tenclb">CLB Hóa Học · Lớp 12HSi</p>
+        </div>
+      </a>
+
+      <nav class="thanhdieuhuong" aria-label="Điều hướng chính">
+        <a class="lienketdieuhuong" href="index.html">Trang chủ</a>
+        <a class="lienketdieuhuong" href="gioithieu.html">Giới thiệu</a>
+        <a class="lienketdieuhuong" href="thanhvien.html">Thành viên</a>
+        <a class="lienketdieuhuong tranghientai" href="chuyensan.html">Chuyên đề</a>
+        <a class="lienketdieuhuong nutdieuhuongnoibat" href="dangky.html">Đăng ký</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="phannoidung">
+      <div class="khunggioihan">
+        <div class="dauphan">
+          <span class="nhanchuyenmuc">Kho Tri Thức 12HSi</span>
+          <h1 class="tieudephan">Góc Chuyên Đề &amp; Lịch Sinh Hoạt</h1>
+          <div class="duonggachtrangtri"></div>
+          <p class="motaphan">Lọc nhanh chuyên đề theo lĩnh vực, mở tóm tắt đọc nhanh ngay trên thẻ, khám phá tủ sách Hóa học, lịch sinh hoạt và hỏi đáp.</p>
+        </div>
+
+        <input type="radio" name="tabchuyensan" id="tabtacpham" class="congtactab" checked>
+        <input type="radio" name="tabchuyensan" id="tabtusach" class="congtactab">
+        <input type="radio" name="tabchuyensan" id="tablichsinhhoat" class="congtactab">
+        <input type="radio" name="tabchuyensan" id="tabhoidap" class="congtactab">
+
+        <div class="daytab">
+          <label for="tabtacpham" class="nhantab nhantab1">Chuyên Đề Tiêu Biểu (06)</label>
+          <label for="tabtusach" class="nhantab nhantab4">Tủ Sách 12HSi (04)</label>
+          <label for="tablichsinhhoat" class="nhantab nhantab2">Lịch Sinh Hoạt Kỳ I</label>
+          <label for="tabhoidap" class="nhantab nhantab3">Hỏi Đáp Nhanh</label>
+        </div>
+
+        <!-- TAB 1: Chuyên đề -->
+        <div class="noidungtab khungtab-tacpham">
+          <input type="radio" name="loctheloai" id="loctatca" class="congtactab" checked>
+          <input type="radio" name="loctheloai" id="locvoco" class="congtactab">
+          <input type="radio" name="loctheloai" id="lochuuco" class="congtactab">
+          <input type="radio" name="loctheloai" id="locthuchanh" class="congtactab">
+          <input type="radio" name="loctheloai" id="locdonghoc" class="congtactab">
+
+          <div class="dayloctheloai">
+            <label for="loctatca" class="nutloc nhanloctatca">Tất cả (6)</label>
+            <label for="locvoco" class="nutloc nhanlocvoco">Vô cơ &amp; Phức chất (2)</label>
+            <label for="lochuuco" class="nutloc nhanlochuuco">Hữu cơ &amp; Tổng hợp (2)</label>
+            <label for="locthuchanh" class="nutloc nhanlocthuchanh">Thực hành Lab (1)</label>
+            <label for="locdonghoc" class="nutloc nhanlocdonghoc">Động học &amp; Điện hóa (1)</label>
+          </div>
+
+          <div class="luoithevanchuong">
+            <article class="thevanchuong loai-voco">
+              <span class="nhanthevan">Vô cơ &amp; Phức chất</span>
+              <h2 class="tieudethevan">Sắc Màu Phức Chất Đồng &amp; Coban</h2>
+              <p class="tomtatthevan">Tìm hiểu cấu trúc phối trí bát diện, tứ diện và lý do sự thay đổi phối tử làm chuyển màu dung dịch từ xanh lam sang hồng.</p>
+              <details class="docthutoggle">
+                <summary>Đọc nhanh tóm tắt</summary>
+                <p class="doantrichdocnhanh">Khi thay thế phối tử H₂O bằng NH₃ trong phức [Cu(H₂O)₆]²⁺, năng lượng tách mức d tăng lên làm phức [Cu(NH₃)₄(H₂O)₂]²⁺ có màu xanh thẫm đặc trưng.</p>
+              </details>
+              <p class="tacgiathevan">Ban Hóa Vô cơ · 12HSi</p>
+            </article>
+
+            <article class="thevanchuong loai-huuco">
+              <span class="nhanthevan">Hữu cơ &amp; Tổng hợp</span>
+              <h2 class="tieudethevan">Cơ Chế Phản Ứng Thế Nhân Thơm</h2>
+              <p class="tomtatthevan">Phân tích quy luật định hướng nhóm thế loại 1 và loại 2 trên vòng benzen cùng các ứng dụng tổng hợp dẫn xuất thơm.</p>
+              <details class="docthutoggle">
+                <summary>Đọc nhanh tóm tắt</summary>
+                <p class="doantrichdocnhanh">Nhóm đẩy electron (-OH, -NH₂, -CH₃) làm giàu mật độ electron tại vị trí ortho và para, giúp phản ứng thế ái điện tử diễn ra thuận lợi hơn.</p>
+              </details>
+              <p class="tacgiathevan">Ban Hóa Hữu cơ · 12HSi</p>
+            </article>
+
+            <article class="thevanchuong loai-thuchanh">
+              <span class="nhanthevan">Thực hành Lab</span>
+              <h2 class="tieudethevan">Kỹ Thuật Chuẩn Độ Axit – Bazơ</h2>
+              <p class="tomtatthevan">Hướng dẫn thao tác sử dụng buret, chọn chất chỉ thị phenolphtalein/metyl da cam phù hợp và xử lý sai số thực nghiệm.</p>
+              <details class="docthutoggle">
+                <summary>Đọc nhanh tóm tắt</summary>
+                <p class="doantrichdocnhanh">Điểm tương đương của chuẩn độ axit yếu (CH₃COOH) bằng bazơ mạnh (NaOH) có pH &gt; 7, do đó phenolphtalein (đổi màu pH 8.2–10.0) là lựa chọn tối ưu.</p>
+              </details>
+              <p class="tacgiathevan">Ban Thí nghiệm · 12HSi</p>
+            </article>
+
+            <article class="thevanchuong loai-donghoc">
+              <span class="nhanthevan">Động học &amp; Điện hóa</span>
+              <h2 class="tieudethevan">Pin Điện Hóa &amp; Thế Điện Cực Chuẩn</h2>
+              <p class="tomtatthevan">Thiết lập phương trình Nernst, dự đoán chiều tự diễn biến của phản ứng oxi hóa – khử và tính sức điện động của pin.</p>
+              <details class="docthutoggle">
+                <summary>Đọc nhanh tóm tắt</summary>
+                <p class="doantrichdocnhanh">Trong pin Galvani, quá trình oxi hóa xảy ra tại anot (cực âm) và quá trình khử xảy ra tại catot (cực dương), với E°pin = E°(+) − E°(−).</p>
+              </details>
+              <p class="tacgiathevan">Ban Chuyên môn · 12HSi</p>
+            </article>
+
+            <article class="thevanchuong loai-huuco">
+              <span class="nhanthevan">Hữu cơ &amp; Tổng hợp</span>
+              <h2 class="tieudethevan">Đồng Phân Quang Học &amp; Cấu Hình R/S</h2>
+              <p class="tomtatthevan">Quy tắc Cahn–Ingold–Prelog xác định cấu hình tuyệt đối quanh nguyên tử cacbon bất đối và vai trò trong hóa dược.</p>
+              <details class="docthutoggle">
+                <summary>Đọc nhanh tóm tắt</summary>
+                <p class="doantrichdocnhanh">Hai đồng phân đối quang có tính chất vật lý giống hệt nhau nhưng quay mặt phẳng ánh sáng phân cực theo hai chiều ngược nhau và khác nhau về hoạt tính sinh học.</p>
+              </details>
+              <p class="tacgiathevan">Ban Hóa Hữu cơ · 12HSi</p>
+            </article>
+
+            <article class="thevanchuong loai-voco">
+              <span class="nhanthevan">Vô cơ &amp; Phức chất</span>
+              <h2 class="tieudethevan">Kỹ Thuật Nuôi Tinh Thể Muối Đồng</h2>
+              <p class="tomtatthevan">Quy trình pha dung dịch bão hòa CuSO₄ ở nhiệt độ cao, lọc tạp chất và kiểm soát tốc độ bay hơi để thu tinh thể đơn lớn.</p>
+              <details class="docthutoggle">
+                <summary>Đọc nhanh tóm tắt</summary>
+                <p class="doantrichdocnhanh">Giữ nhiệt độ ổn định và tránh rung lắc giúp các ion Cu²⁺ và SO₄²⁻ sắp xếp trật tự tạo thành tinh thể tam tà xanh lam trong suốt.</p>
+              </details>
+              <p class="tacgiathevan">Ban Thí nghiệm &amp; Vô cơ · 12HSi</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB 2: Tủ sách -->
+        <div class="noidungtab khungtab-tusach">
+          <div class="luoitusach">
+            <div class="thetusach">
+              <strong>Hóa Học Vô Cơ – Hoàng Nhâm</strong>
+              <p class="ghichutusach">Tài liệu nền tảng về cấu tạo nguyên tử, liên kết hóa học và tính chất các nguyên tố nhóm chính, nhóm phụ.</p>
+            </div>
+            <div class="thetusach">
+              <strong>Cơ Sở Hóa Học Hữu Cơ – Thái Doãn Tĩnh</strong>
+              <p class="ghichutusach">Hệ thống hóa cơ chế phản ứng, hóa lập thể và phương pháp tổng hợp hữu cơ dành cho học sinh Chuyên Hóa.</p>
+            </div>
+            <div class="thetusach">
+              <strong>Thực Hành Hóa Học Phân Tích – 12HSi</strong>
+              <p class="ghichutusach">Sổ tay hướng dẫn chuẩn độ, nhận biết ion và quy tắc an toàn phòng thí nghiệm do CLB biên soạn.</p>
+            </div>
+            <div class="thetusach">
+              <strong>Tuyển Tập Chuyên Đề &amp; Đề Thi 12HSi</strong>
+              <p class="ghichutusach">Tổng hợp lời giải chi tiết, sơ đồ chuyển hóa và ghi chú sau mỗi buổi thảo luận thứ Năm.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Lịch sinh hoạt -->
+        <div class="noidungtab khungtab-lich">
+          <div class="danhsachlich">
+            <div class="muclich">
+              <span class="ngaylich">Tuần 1 · 16h30 Thứ Năm</span>
+              <strong>Khai mạc sinh hoạt &amp; Nội quy an toàn Lab</strong>
+              <p class="ghichutusach">Định hướng chuyên đề học kỳ, phân nhóm ban và làm quen dụng cụ thí nghiệm.</p>
+            </div>
+            <div class="muclich">
+              <span class="ngaylich">Tuần 2 · 16h30 Thứ Năm</span>
+              <strong>Thực hành chuẩn độ &amp; Nuôi tinh thể CuSO₄</strong>
+              <p class="ghichutusach">Thực hành pha dung dịch chuẩn và bắt đầu thí nghiệm kết tinh muối đồng.</p>
+            </div>
+            <div class="muclich">
+              <span class="ngaylich">Tuần 3 · 16h30 Thứ Năm</span>
+              <strong>Chuyên đề Cơ chế Hữu cơ &amp; Đồng phân</strong>
+              <p class="ghichutusach">Thảo luận nhóm giải quyết bài tập tổng hợp và cấu hình lập thể R/S.</p>
+            </div>
+            <div class="muclich">
+              <span class="ngaylich">Tuần 4 · 16h30 Thứ Năm</span>
+              <strong>Thử nghiệm gian hàng STEM &amp; Tổng kết tháng</strong>
+              <p class="ghichutusach">Tổng hợp kết quả tinh thể, quay video thí nghiệm vui và giao lưu thành viên.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Hỏi đáp -->
+        <div class="noidungtab khungtab-hoidap">
+          <div class="danhsachhoidap">
+            <div class="muchoidap">
+              <p class="cauhoihoidap">1. Học sinh lớp khác có thể tham gia CLB Hóa học 12HSi không?</p>
+              <p class="traloihoidap">Có. CLB chào đón mọi học sinh yêu thích Hóa học, thích khám phá thí nghiệm và khoa học tự nhiên trong trường cùng tham gia sinh hoạt.</p>
+            </div>
+            <div class="muchoidap">
+              <p class="cauhoihoidap">2. Chưa từng làm thí nghiệm phòng lab thì có tham gia được không?</p>
+              <p class="traloihoidap">Hoàn toàn được. Ban Thí nghiệm sẽ hướng dẫn từ các thao tác cơ bản nhất và luôn có quy trình an toàn rõ ràng trước mỗi buổi thực hành.</p>
+            </div>
+            <div class="muchoidap">
+              <p class="cauhoihoidap">3. Làm sao để đăng ký vào CLB?</p>
+              <p class="traloihoidap">Bạn có thể truy cập trang <a class="lienkettrongvan" href="dangky.html">Đăng ký tham gia</a> để điền biểu mẫu hoặc gặp trực tiếp Ban Chủ nhiệm vào 16h30 Thứ Năm hằng tuần.</p>
+            </div>
+            <div class="muchoidap">
+              <p class="cauhoihoidap">4. Sinh hoạt CLB có hỗ trợ ôn thi học sinh giỏi và tốt nghiệp không?</p>
+              <p class="traloihoidap">Có. Các buổi chuyên đề Vô cơ, Hữu cơ và Động học giúp bạn nắm chắc bản chất hiện tượng và rèn kỹ năng xử lý bài toán nhanh chóng.</p>
+            </div>
+            <div class="muchoidap">
+              <p class="cauhoihoidap">5. Nếu muốn đề xuất một thí nghiệm vui mới thì gửi ở đâu?</p>
+              <p class="traloihoidap">Bạn có thể ghi vào phần chia sẻ ở biểu mẫu đăng ký hoặc trao đổi trực tiếp với Trưởng ban Thí nghiệm để kiểm tra độ an toàn và triển khai.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="chantrang" id="lienhe">
+    <div class="khunggioihan luoichantrang">
+      <div>
+        <h3 class="tieudechantrang">CLB Hóa Học · Lớp 12HSi</h3>
+        <p class="vanbanchantrang"><strong>Trường THPT Chuyên Nguyễn Bỉnh Khiêm · Vĩnh Long</strong></p>
+        <p class="vanbanchantrang">Không gian thực hành thí nghiệm, nghiên cứu chuyên đề và lan tỏa đam mê Hóa học của tập thể lớp 12HSi.</p>
+      </div>
+
+      <div>
+        <h3 class="tieudechantrang">Liên kết nhanh</h3>
+        <ul class="danhsachchantrang">
+          <li><a class="lienketchantrang" href="index.html">Trang chủ</a></li>
+          <li><a class="lienketchantrang" href="gioithieu.html">Giới thiệu CLB</a></li>
+          <li><a class="lienketchantrang" href="thanhvien.html">Danh sách thành viên</a></li>
+          <li><a class="lienketchantrang" href="chuyensan.html">Chuyên đề &amp; Tủ sách</a></li>
+          <li><a class="lienketchantrang" href="dangky.html">Đăng ký tham gia</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="tieudechantrang">Thông tin liên hệ</h3>
+        <p class="vanbanchantrang"><strong>Địa điểm sinh hoạt:</strong> Phòng Thí nghiệm Hóa · Khối 12</p>
+        <p class="vanbanchantrang"><strong>Thời gian:</strong> 16h30 Thứ Năm hằng tuần</p>
+        <p class="vanbanchantrang"><strong>Email:</strong> clbhoahoc12hsi@nbk.edu.vn</p>
+      </div>
+    </div>
+
+    <div class="daybanquyen">
+      <p>© 2026 CLB Hóa Học Lớp 12HSi · Trường THPT Chuyên Nguyễn Bỉnh Khiêm Vĩnh Long.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

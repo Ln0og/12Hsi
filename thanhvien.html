@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thành viên - CLB Hóa học 12HSi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="thongbaonoi" role="status" aria-live="polite">
+    <span class="bieutuongthongbao" aria-hidden="true">12HSi</span>
+    <div>
+      <strong class="tieudethongbao">Góc Thành Viên 12HSi</strong>
+      <p class="noidungthongbao">Lọc theo nhóm ban bên trái &amp; bấm chọn từng hồ sơ để xem chi tiết.</p>
+    </div>
+  </div>
+
+  <header class="thanhdautrang">
+    <div class="khunggioihan noidungdautrang">
+      <a class="cumnhanhieu" href="index.html">
+        <div class="khungbieutrung">
+          <img src="images/logo-truong.jpg" alt="Logo Trường THPT Chuyên Nguyễn Bỉnh Khiêm Vĩnh Long" class="anhbieutrung">
+        </div>
+        <div>
+          <p class="tentruong">THPT Chuyên Nguyễn Bỉnh Khiêm · Vĩnh Long</p>
+          <p class="tenclb">CLB Hóa Học · Lớp 12HSi</p>
+        </div>
+      </a>
+
+      <nav class="thanhdieuhuong" aria-label="Điều hướng chính">
+        <a class="lienketdieuhuong" href="index.html">Trang chủ</a>
+        <a class="lienketdieuhuong" href="gioithieu.html">Giới thiệu</a>
+        <a class="lienketdieuhuong tranghientai" href="thanhvien.html">Thành viên</a>
+        <a class="lienketdieuhuong" href="chuyensan.html">Chuyên đề</a>
+        <a class="lienketdieuhuong nutdieuhuongnoibat" href="dangky.html">Đăng ký</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="phannoidung">
+      <div class="khunggioihan">
+        <div class="dauphan">
+          <span class="nhanchuyenmuc">Đội Ngũ Nòng Cốt</span>
+          <h1 class="tieudephan">Danh Sách Thành Viên CLB Hóa Học 12HSi</h1>
+          <div class="duonggachtrangtri"></div>
+          <p class="motaphan">Lọc thành viên theo nhóm ban ở menu bên trái, bấm chọn từng hồ sơ để xem chi tiết bên phải.</p>
+        </div>
+
+        <!-- Bộ lọc nhóm ban -->
+        <input type="radio" name="locnhomban" id="locbantatca" class="congtactab" checked>
+        <input type="radio" name="locnhomban" id="locbanchunhiem" class="congtactab">
+        <input type="radio" name="locnhomban" id="locbanchuyenmon" class="congtactab">
+        <input type="radio" name="locnhomban" id="locbanthinghiem" class="congtactab">
+        <input type="radio" name="locnhomban" id="locbantruyenthong" class="congtactab">
+
+        <div class="khungthanhvien">
+          <aside class="menuthanhvien">
+            <h2 class="tieudenhobang">Menu Thành Viên</h2>
+
+            <div class="daynutlocban">
+              <label for="locbantatca" class="nutlocban nhanlocbantatca">Tất cả</label>
+              <label for="locbanchunhiem" class="nutlocban nhanlocbanchunhiem">Chủ nhiệm</label>
+              <label for="locbanchuyenmon" class="nutlocban nhanlocbanchuyenmon">Chuyên môn</label>
+              <label for="locbanthinghiem" class="nutlocban nhanlocbanthinghiem">Thí nghiệm</label>
+              <label for="locbantruyenthong" class="nutlocban nhanlocbantruyenthong">Truyền thông</label>
+            </div>
+
+            <div class="danhsachmenutv">
+              <p class="ghichubieumau" style="margin: 8px 0 0;">Chưa có thành viên nào được thêm.</p>
+            </div>
+          </aside>
+
+          <div class="khungchitiettv" style="text-align: center; padding: 56px 28px;">
+            <p class="nhanchuyenmuc" style="margin-bottom: 14px;">Đang cập nhật</p>
+            <h2 class="tieudephan" style="font-size: 1.4rem; margin-bottom: 10px;">Danh Sách Thành Viên Đang Trống</h2>
+            <p class="motaphan" style="max-width: 480px; margin: 0 auto 24px;">Thông tin các thành viên CLB Hóa Học lớp 12HSi sẽ được cập nhật tại đây sau.</p>
+            <a class="nutchinh" href="dangky.html">Đăng ký tham gia CLB</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="chantrang" id="lienhe">
+    <div class="khunggioihan luoichantrang">
+      <div>
+        <h3 class="tieudechantrang">CLB Hóa Học · Lớp 12HSi</h3>
+        <p class="vanbanchantrang"><strong>Trường THPT Chuyên Nguyễn Bỉnh Khiêm · Vĩnh Long</strong></p>
+        <p class="vanbanchantrang">Không gian thực hành thí nghiệm, nghiên cứu chuyên đề và lan tỏa đam mê Hóa học của tập thể lớp 12HSi.</p>
+      </div>
+
+      <div>
+        <h3 class="tieudechantrang">Liên kết nhanh</h3>
+        <ul class="danhsachchantrang">
+          <li><a class="lienketchantrang" href="index.html">Trang chủ</a></li>
+          <li><a class="lienketchantrang" href="gioithieu.html">Giới thiệu CLB</a></li>
+          <li><a class="lienketchantrang" href="thanhvien.html">Danh sách thành viên</a></li>
+          <li><a class="lienketchantrang" href="chuyensan.html">Chuyên đề &amp; Tủ sách</a></li>
+          <li><a class="lienketchantrang" href="dangky.html">Đăng ký tham gia</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="tieudechantrang">Thông tin liên hệ</h3>
+        <p class="vanbanchantrang"><strong>Địa điểm sinh hoạt:</strong> Phòng Thí nghiệm Hóa · Khối 12</p>
+        <p class="vanbanchantrang"><strong>Thời gian:</strong> 16h30 Thứ Năm hằng tuần</p>
+        <p class="vanbanchantrang"><strong>Email:</strong> clbhoahoc12hsi@nbk.edu.vn</p>
+      </div>
+    </div>
+
+    <div class="daybanquyen">
+      <p>© 2026 CLB Hóa Học Lớp 12HSi · Trường THPT Chuyên Nguyễn Bỉnh Khiêm Vĩnh Long.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

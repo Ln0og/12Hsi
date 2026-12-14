@@ -1,0 +1,1343 @@
+/* ==========================================================================
+   CLB Hóa Học 12HSi · THPT Chuyên Nguyễn Bỉnh Khiêm Vĩnh Long
+   Modern Blue Academic Theme
+   ========================================================================== */
+
+:root {
+  --bg-page: #f4f8ff;
+  --bg-surface: #ffffff;
+  --bg-soft: #eaf2ff;
+  --bg-dark: #0b162c;
+  --bg-dark-2: #112240;
+
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-light: #3b82f6;
+  --accent: #0ea5e9;
+  --accent-soft: #e0f2fe;
+
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-light: #94a3b8;
+
+  --border: #dbeafe;
+  --border-strong: #bfdbfe;
+
+  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 12px 30px rgba(29, 78, 216, 0.10);
+  --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.14);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, sans-serif;
+  --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.12) 0%, transparent 32%),
+    radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.09) 0%, transparent 35%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Container */
+.khunggioihan {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   Floating Toast Notification
+   ========================================================================== */
+.thongbaonoi {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 300px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  pointer-events: none;
+  animation: slideUpToast 0.45s ease-out;
+}
+
+.bieutuongthongbao {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0.02em;
+}
+
+.tieudethongbao {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.noidungthongbao {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.thongbaothanhcong {
+  display: none;
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+}
+
+.thongbaothanhcong .bieutuongthongbao {
+  background: linear-gradient(135deg, #059669, #10b981);
+  font-size: 1.05rem;
+}
+
+#guithanhcong:target {
+  display: flex;
+  z-index: 95;
+}
+
+@keyframes slideUpToast {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Sticky Header & Navigation
+   ========================================================================== */
+.thanhdautrang {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(219, 234, 254, 0.9);
+}
+
+.noidungdautrang {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 76px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.cumnhanhieu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.khungbieutrung {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  padding: 3px;
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.anhbieutrung {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.tentruong {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+.tenclb {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.25;
+}
+
+.thanhdieuhuong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lienketdieuhuong {
+  padding: 9px 15px;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.lienketdieuhuong:hover {
+  color: var(--primary);
+  background: var(--bg-soft);
+}
+
+.lienketdieuhuong.tranghientai {
+  color: var(--primary);
+  background: var(--bg-soft);
+  font-weight: 700;
+}
+
+.nutdieuhuongnoibat,
+.nutdieuhuongnoibat.tranghientai {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+}
+
+.nutdieuhuongnoibat:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.35);
+  background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.phanmodau {
+  padding: 56px 0 48px;
+}
+
+.luoimodau {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.nhanchuyenmuc {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-strong);
+  margin-bottom: 18px;
+}
+
+.tieudelon {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 2.95rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--text-main);
+  margin-bottom: 18px;
+  letter-spacing: -0.02em;
+}
+
+.tieudelon span.tochinh {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.doandan {
+  font-size: 1.04rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+  max-width: 56ch;
+}
+
+.cumnuthanhdong {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+
+.nutchinh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.28);
+  transition: var(--transition);
+}
+
+.nutchinh:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(29, 78, 216, 0.36);
+}
+
+.nutphu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  background: #fff;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 1.5px solid var(--border-strong);
+  transition: var(--transition);
+}
+
+.nutphu:hover {
+  background: var(--bg-soft);
+  border-color: var(--primary-light);
+}
+
+.daythongso {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 18px 22px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.solieu {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.chuthongso {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.khunganhbia {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-dark);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-strong);
+}
+
+.anhbia {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+}
+
+.thechuthichbia {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: linear-gradient(90deg, var(--bg-dark), var(--bg-dark-2));
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Section Headers & Cards
+   ========================================================================== */
+.phannoidung,
+.phanhoatdong {
+  padding: 52px 0;
+}
+
+.dauphan {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 38px;
+}
+
+.tieudephan {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 12px;
+  letter-spacing: -0.015em;
+}
+
+.duonggachtrangtri {
+  width: 64px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  margin: 0 auto 14px;
+}
+
+.motaphan {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.luoithevanchuong {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.thevanchuong {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.thevanchuong::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.thevanchuong:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.thevanchuong:hover::before {
+  opacity: 1;
+}
+
+.nhanthevan {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: var(--bg-soft);
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.tieudethevan {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.tomtatthevan {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.tacgiathevan {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+/* ==========================================================================
+   Activity Gallery Clusters
+   ========================================================================== */
+.danhsachcumanh {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.cumanhhoatdong {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.luoibaan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.khunganhhoatdong {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  transition: var(--transition);
+}
+
+.khunganhhoatdong:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.anhhoatdong-svg {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: block;
+}
+
+.chuthichanhhd {
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background: #fff;
+  text-align: center;
+}
+
+.khoichucumanh {
+  max-width: 760px;
+}
+
+.tieudecumanh {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.motacumanh {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Members Page (CSS Radio Filtering + Profile Switcher)
+   ========================================================================== */
+.congtactab {
+  display: none;
+}
+
+.khungthanhvien {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.menuthanhvien {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tieudenhobang {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+  color: var(--text-main);
+}
+
+.daynutlocban {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.nutlocban {
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.nutlocban:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+#locbantatca:checked ~ .khungthanhvien .nhanlocbantatca,
+#locbanchunhiem:checked ~ .khungthanhvien .nhanlocbanchunhiem,
+#locbanchuyenmon:checked ~ .khungthanhvien .nhanlocbanchuyenmon,
+#locbanthinghiem:checked ~ .khungthanhvien .nhanlocbanthinghiem,
+#locbantruyenthong:checked ~ .khungthanhvien .nhanlocbantruyenthong {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.danhsachmenutv {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mucmenutv {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: var(--bg-page);
+  transition: var(--transition);
+}
+
+.mucmenutv:hover {
+  background: var(--bg-soft);
+  border-color: var(--border-strong);
+}
+
+.chucaidaumenutv {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.tenmenutv {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.vaitromenutv {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* Filter visibility */
+#locbanchunhiem:checked ~ .khungthanhvien .mucmenutv:not(.nhom-chunhiem),
+#locbanchuyenmon:checked ~ .khungthanhvien .mucmenutv:not(.nhom-chuyenmon),
+#locbanthinghiem:checked ~ .khungthanhvien .mucmenutv:not(.nhom-thinghiem),
+#locbantruyenthong:checked ~ .khungthanhvien .mucmenutv:not(.nhom-truyenthong) {
+  display: none;
+}
+
+/* Detail panel */
+.khungchitiettv {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.hosotv {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#tv1:checked ~ .khungthanhvien #hoso-tv1,
+#tv2:checked ~ .khungthanhvien #hoso-tv2,
+#tv3:checked ~ .khungthanhvien #hoso-tv3,
+#tv4:checked ~ .khungthanhvien #hoso-tv4,
+#tv5:checked ~ .khungthanhvien #hoso-tv5,
+#tv6:checked ~ .khungthanhvien #hoso-tv6,
+#tv7:checked ~ .khungthanhvien #hoso-tv7,
+#tv8:checked ~ .khungthanhvien #hoso-tv8,
+#tv9:checked ~ .khungthanhvien #hoso-tv9,
+#tv10:checked ~ .khungthanhvien #hoso-tv10 {
+  display: block;
+}
+
+#tv1:checked ~ .khungthanhvien label[for="tv1"],
+#tv2:checked ~ .khungthanhvien label[for="tv2"],
+#tv3:checked ~ .khungthanhvien label[for="tv3"],
+#tv4:checked ~ .khungthanhvien label[for="tv4"],
+#tv5:checked ~ .khungthanhvien label[for="tv5"],
+#tv6:checked ~ .khungthanhvien label[for="tv6"],
+#tv7:checked ~ .khungthanhvien label[for="tv7"],
+#tv8:checked ~ .khungthanhvien label[for="tv8"],
+#tv9:checked ~ .khungthanhvien label[for="tv9"],
+#tv10:checked ~ .khungthanhvien label[for="tv10"] {
+  background: var(--bg-soft);
+  border-color: var(--primary);
+}
+
+.dauhoso {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.anhdaidienlon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-md);
+}
+
+.tenhoso {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.vaitrohoso {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.motahoso {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  font-size: 0.98rem;
+}
+
+.thongtinchitiettv {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.othongtintv {
+  padding: 14px 16px;
+  background: var(--bg-page);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.othongtintv strong {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.othongtintv span {
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   Chuyên Đề / Tác Phẩm Page (Tabs + Category Filter + Read-More Toggle)
+   ========================================================================== */
+.daytab {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.nhantab {
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.nhantab:hover {
+  color: var(--primary);
+  background: var(--bg-soft);
+}
+
+#tabtacpham:checked ~ .daytab .nhantab1,
+#tabtusach:checked ~ .daytab .nhantab4,
+#tablichsinhhoat:checked ~ .daytab .nhantab2,
+#tabhoidap:checked ~ .daytab .nhantab3 {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+}
+
+.noidungtab {
+  display: none;
+}
+
+#tabtacpham:checked ~ .khungtab-tacpham,
+#tabtusach:checked ~ .khungtab-tusach,
+#tablichsinhhoat:checked ~ .khungtab-lich,
+#tabhoidap:checked ~ .khungtab-hoidap {
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+
+.dayloctheloai {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.nutloc {
+  cursor: pointer;
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+#loctatca:checked ~ .dayloctheloai .nhanloctatca,
+#locvoco:checked ~ .dayloctheloai .nhanlocvoco,
+#lochuuco:checked ~ .dayloctheloai .nhanlochuuco,
+#locthuchanh:checked ~ .dayloctheloai .nhanlocthuchanh,
+#locdonghoc:checked ~ .dayloctheloai .nhanlocdonghoc {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+#locvoco:checked ~ .luoithevanchuong .thevanchuong:not(.loai-voco),
+#lochuuco:checked ~ .luoithevanchuong .thevanchuong:not(.loai-huuco),
+#locthuchanh:checked ~ .luoithevanchuong .thevanchuong:not(.loai-thuchanh),
+#locdonghoc:checked ~ .luoithevanchuong .thevanchuong:not(.loai-donghoc) {
+  display: none;
+}
+
+.docthutoggle {
+  margin-top: 12px;
+}
+
+.docthutoggle summary {
+  cursor: pointer;
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--bg-soft);
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  list-style: none;
+  transition: var(--transition);
+}
+
+.docthutoggle summary:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.doantrichdocnhanh {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-page);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+/* Books & Schedule & FAQ */
+.luoitusach {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.thetusach {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.thetusach strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.ghichutusach {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.danhsachlich {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.muclich {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ngaylich {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--bg-soft);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  margin-bottom: 10px;
+}
+
+.danhsachhoidap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.muchoidap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cauhoihoidap {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.traloihoidap {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.lienkettrongvan {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Registration Form Page
+   ========================================================================== */
+.phandangky {
+  padding: 52px 0 64px;
+}
+
+.luoidangky {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.danhsachquyenloi {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.mucquyenloi {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.sothutuquyenloi {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.mucquyenloi strong {
+  display: block;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.mucquyenloi span {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.khungbieumau {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.tieudebieumau {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.ghichubieumau {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.daubatbuoc {
+  color: #dc2626;
+}
+
+.hanghaicot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.nhomtruong {
+  margin-bottom: 16px;
+}
+
+.nhantruong {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.onhap {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-page);
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+.onhap:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+textarea.onhap {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.khungchonban {
+  position: relative;
+}
+
+.onhapchon {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding-right: 36px;
+}
+
+.icononhap {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-muted);
+}
+
+.khungchonnhieu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mucchon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cumnutbieumau {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.nutgui {
+  flex: 1;
+  padding: 13px 22px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+  transition: var(--transition);
+}
+
+.nutgui:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(29, 78, 216, 0.34);
+}
+
+.nutnhaplai {
+  padding: 13px 20px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--border-strong);
+  background: #fff;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.nutnhaplai:hover {
+  background: var(--bg-soft);
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.chantrang {
+  background: var(--bg-dark);
+  color: #cbd5e1;
+  padding: 48px 0 24px;
+  margin-top: 40px;
+}
+
+.luoichantrang {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 1fr;
+  gap: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tieudechantrang {
+  font-family: var(--font-display);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.vanbanchantrang {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: #94a3b8;
+}
+
+.vanbanchantrang strong {
+  color: #e2e8f0;
+}
+
+.danhsachchantrang {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lienketchantrang {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  transition: var(--transition);
+}
+
+.lienketchantrang:hover {
+  color: #38bdf8;
+}
+
+.daybanquyen {
+  text-align: center;
+  padding-top: 22px;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 960px) {
+  .luoimodau,
+  .luoidangky,
+  .khungthanhvien,
+  .luoichantrang {
+    grid-template-columns: 1fr;
+  }
+
+  .luoithevanchuong,
+  .luoibaan,
+  .luoitusach,
+  .danhsachlich {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .noidungdautrang {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 0;
+  }
+
+  .luoithevanchuong,
+  .luoibaan,
+  .luoitusach,
+  .danhsachlich,
+  .hanghaicot,
+  .khungchonnhieu,
+  .thongtinchitiettv {
+    grid-template-columns: 1fr;
+  }
+
+  .daythongso {
+    grid-template-columns: 1fr;
+  }
+}
